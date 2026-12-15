@@ -21,15 +21,27 @@ Sources: **YouTube** (videos and comments; free API key), **Bluesky**, **Mastodo
 
 Requires Node 22+ and pnpm 10.
 
+**Fastest: view the sample data (no keys needed for the dashboards)**
+
 ```bash
 pnpm install
-cp .env.example .env          # then set ANTHROPIC_API_KEY (or run `ant auth login` locally)
-pnpm ingest                   # collect -> label -> brief  (about 1-3 min)
+pnpm demo:data                # loads data/snapshot: ~1,100 posts + briefings collected 15 Dec 2026
 pnpm dev                      # http://localhost:3000
+```
+
+The dashboards work as is. **Ask** needs `ANTHROPIC_API_KEY` in `.env` (`cp .env.example .env`).
+
+**Live data**
+
+```bash
+cp .env.example .env          # set ANTHROPIC_API_KEY, and YOUTUBE_API_KEY for the YouTube source
+pnpm ingest                   # collect -> label -> brief  (about 5 min)
+pnpm dev
 ```
 
 | Command | What it does |
 |---|---|
+| `pnpm demo:data` | Load the committed sample database (overwrites `data/retail-pulse.db`) |
 | `pnpm ingest` | Full pipeline for all companies |
 | `pnpm ingest -- --only=collect` | Collect only (no LLM calls) |
 | `pnpm ingest -- --only=enrich` / `--only=brief` | Run one LLM stage |
