@@ -1,0 +1,23 @@
+{
+  "name": "retail-pulse",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @retail-pulse/web dev",
+    "build": "pnpm --filter @retail-pulse/web build",
+    "start": "pnpm --filter @retail-pulse/web start",
+    "ingest": "pnpm --filter @retail-pulse/worker ingest",
+    "ingest:collect": "pnpm --filter @retail-pulse/worker ingest -- --only=collect",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}
