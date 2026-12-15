@@ -4,6 +4,7 @@ import { bluesky } from "./bluesky";
 import { hackernews } from "./hackernews";
 import { mastodon } from "./mastodon";
 import { reddit } from "./reddit";
+import { youtube } from "./youtube";
 
 /** One platform. Adding a platform = implementing this and adding it to COLLECTORS. */
 export interface Collector {
@@ -13,4 +14,4 @@ export interface Collector {
   collect(company: Company, since: Date): Promise<RawPost[]>;
 }
 
-export const COLLECTORS: Collector[] = [bluesky, mastodon, hackernews, reddit];
+export const COLLECTORS: Collector[] = [bluesky, mastodon, hackernews, youtube, reddit];

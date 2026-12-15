@@ -75,7 +75,7 @@ export const COMPANIES: Company[] = [
     searchTerms: ["Secure Trust Bank", "LON:STB", "STB.L", "$STB.L"],
     hashtags: ["SecureTrustBank"],
     context:
-      "Secure Trust Bank PLC is a UK specialist lender listed on the London Stock Exchange (ticker STB, FTSE SmallCap). Businesses include V12 Retail Finance, Vehicle Finance, Real Estate Finance and Commercial Finance, funded by retail savings deposits. 'STB' alone is also an abbreviation for unrelated things (set-top box, Final Fantasy XIV Stormblood, the US Surface Transportation Board), which are not relevant.",
+      "Secure Trust Bank PLC is a UK specialist lender listed on the London Stock Exchange (ticker STB, FTSE SmallCap). Businesses include V12 Retail Finance, Vehicle Finance, Real Estate Finance and Commercial Finance, funded by retail savings deposits. 'STB' alone is also an abbreviation for unrelated things, which are not relevant: Sacombank (Saigon Thuong Tin Commercial Bank, HOSE: STB in Vietnam; often in Vietnamese posts), set-top boxes, Final Fantasy XIV Stormblood and the US Surface Transportation Board.",
   },
 ];
 

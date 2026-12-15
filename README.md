@@ -9,7 +9,7 @@ Retail Pulse is an MVP for an investor relations (IR) lead. It collects public s
 - **Ask**: free-text Q&A over the collected posts, streamed, with inline citations.
 
 Tracked companies: **VEON** (Nasdaq), **TTWO** (Take-Two Interactive, Nasdaq), **STB** (Secure Trust Bank, London Stock Exchange; see [Assumptions](#assumptions)).
-Sources: **Bluesky**, **Mastodon** and **Hacker News**, which need no keys, plus **Reddit** when credentials are set.
+Sources: **YouTube** (videos and comments; free API key), **Bluesky**, **Mastodon** and **Hacker News** (no keys), plus **Reddit** when credentials are set.
 
 ---
 
@@ -44,6 +44,7 @@ pnpm dev                      # http://localhost:3000
 | `DATABASE_AUTH_TOKEN` | for Turso | – | |
 | `COLLECT_LOOKBACK_DAYS` | no | `30` | |
 | `MASTODON_BASE_URL` | no | `https://mastodon.social` | |
+| `YOUTUBE_API_KEY` | recommended | – | Enables the YouTube source. Free key from Google Cloud Console (YouTube Data API v3, 10,000 units/day; a run uses about 1,000) |
 | `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` | no | – | Enables the Reddit source |
 | `HTTP_USER_AGENT` | no | `retail-pulse/0.1` | Sent to public APIs |
 
@@ -53,10 +54,10 @@ pnpm dev                      # http://localhost:3000
 
 ```
                  ┌────────────────────── apps/worker (scheduled job) ──────────────────────┐
- Bluesky   ──┐   │  1. collect      2. store             3. label (LLM)       4. brief (LLM) │
- Mastodon  ──┼──▶│  per source ×  ─▶ idempotent upsert ─▶ relevance,        ─▶ per company,  │
- HackerNews──┤   │  per company      + FTS index           sentiment, stance,   cited themes,  │
- Reddit*   ──┘   │  (isolated         + ingest_runs log     topics, question     questions,    │
+ YouTube   ──┐   │  1. collect      2. store             3. label (LLM)       4. brief (LLM) │
+ Bluesky   ──┼──▶│  per source ×  ─▶ idempotent upsert ─▶ relevance,        ─▶ per company,  │
+ Mastodon  ──┤   │  per company      + FTS index           sentiment, stance,   cited themes,  │
+ HN,Reddit*─┘   │  (isolated         + ingest_runs log     topics, question     questions,    │
                  │   failures)                              (batched, low effort) actions      │
                  └───────────────────────────────┬─────────────────────────────────────────┘
                                                  ▼
@@ -139,7 +140,8 @@ Guardrails used in every prompt:
 | Bluesky | public AppView, no auth | Unauthenticated cursor paging is refused, so the collector pages backwards with `until` and throttles requests |
 | Mastodon | public hashtag timeline | One instance's federated view; low volume for finance |
 | Hacker News | Algolia API | Name searches only (cashtags mean nothing there) |
-| Reddit | OAuth app (client credentials) | Anonymous access is blocked. Set the two env vars to enable it |
+| YouTube | Data API v3, API key | Recent videos per search term, plus top comments on the 15 most-discussed videos. Comments carry the video title so the LLM has context. Largest source for TTWO; mostly noise for VEON/STB, which the relevance filter removes |
+| Reddit | OAuth app (client credentials) | Implemented but unverified: Reddit blocks anonymous API traffic and blocked my network from creating an app. Set the two env vars to enable it |
 | Share price | Yahoo Finance chart endpoint, no key | Read live by the web app and cached for 10 minutes; not stored. Unofficial and may be delayed, so production would use a licensed feed (e.g. Polygon, Twelve Data) behind the same `getPriceSeries()` |
 | Earnings & events | Company config (`events` in `config.ts`) | Free APIs don't give reliable earnings dates without a key. In the product the IR team owns its calendar, so it's client-maintained data; unannounced dates are labelled *estimated* |
 | StockTwits, X | – | StockTwits blocks API access without a partner agreement; X's API is paid. Both are best-fit sources for retail investors, and the collector interface is ready for them |

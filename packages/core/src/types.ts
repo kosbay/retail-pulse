@@ -1,12 +1,13 @@
 import type { Topic } from "./config";
 
-export const SOURCES = ["bluesky", "mastodon", "hackernews", "reddit"] as const;
+export const SOURCES = ["bluesky", "mastodon", "hackernews", "youtube", "reddit"] as const;
 export type Source = (typeof SOURCES)[number];
 
 export const SOURCE_LABEL: Record<Source, string> = {
   bluesky: "Bluesky",
   mastodon: "Mastodon",
   hackernews: "Hacker News",
+  youtube: "YouTube",
   reddit: "Reddit",
 };
 
