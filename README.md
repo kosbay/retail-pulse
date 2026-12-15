@@ -11,20 +11,13 @@ Retail Pulse is an MVP for an investor relations (IR) lead. It collects public s
 Tracked companies: **VEON** (Nasdaq), **TTWO** (Take-Two Interactive, Nasdaq), **STB** (Secure Trust Bank, London Stock Exchange; see [Assumptions](#assumptions)).
 Sources: **YouTube** (videos and comments; free API key), **Bluesky**, **Mastodon** and **Hacker News** (no keys), plus **Reddit** when credentials are set.
 
-## Screenshots
+## Demo
 
-**Dashboard** (Take-Two, last 30 days): share price, daily volume by sentiment and the GTA VI launch on one axis, plus last/next results.
+VEON, Take-Two and Secure Trust Bank dashboards, scrolled top to bottom (sample data from 15 Dec 2026):
 
-![Dashboard](docs/screenshots/dashboard.png)
+https://github.com/user-attachments/assets/cf981c90-287f-4d9d-a514-e8d18d36fc08
 
-<table>
-<tr>
-<td width="60%" valign="top"><b>AI briefing</b>: themes, concerns, investor questions and suggested IR actions. Every numbered chip links to the source post.<br><br><img src="docs/screenshots/briefing.png" alt="AI briefing"></td>
-<td width="40%" valign="top"><b>Ask</b>: free-text Q&amp;A over the collected posts, streamed, with inline citations.<br><br><img src="docs/screenshots/ask.png" alt="Ask AI answer with citations"></td>
-</tr>
-</table>
-
----
+<sub>If the player doesn't load: [docs/demo.mp4](docs/demo.mp4).</sub>
 
 ## Quick start
 
