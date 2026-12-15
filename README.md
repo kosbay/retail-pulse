@@ -11,6 +11,10 @@ Retail Pulse is an MVP for an investor relations (IR) lead. It collects public s
 Tracked companies: **VEON** (Nasdaq), **TTWO** (Take-Two Interactive, Nasdaq), **STB** (Secure Trust Bank, London Stock Exchange; see [Assumptions](#assumptions)).
 Sources: **YouTube** (videos and comments; free API key), **Bluesky**, **Mastodon** and **Hacker News** (no keys), plus **Reddit** when credentials are set.
 
+![Retail Pulse architecture](docs/architecture.png)
+
+<sub>Editable source: [`docs/architecture.excalidraw`](docs/architecture.excalidraw) (open at excalidraw.com).</sub>
+
 ---
 
 ## Quick start
