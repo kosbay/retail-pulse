@@ -11,9 +11,18 @@ Retail Pulse is an MVP for an investor relations (IR) lead. It collects public s
 Tracked companies: **VEON** (Nasdaq), **TTWO** (Take-Two Interactive, Nasdaq), **STB** (Secure Trust Bank, London Stock Exchange; see [Assumptions](#assumptions)).
 Sources: **YouTube** (videos and comments; free API key), **Bluesky**, **Mastodon** and **Hacker News** (no keys), plus **Reddit** when credentials are set.
 
-![Retail Pulse architecture](docs/architecture.png)
+## Screenshots
 
-<sub>Editable source: [`docs/architecture.excalidraw`](docs/architecture.excalidraw) (open at excalidraw.com).</sub>
+**Dashboard** (Take-Two, last 30 days): share price, daily volume by sentiment and the GTA VI launch on one axis, plus last/next results.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+<table>
+<tr>
+<td width="60%" valign="top"><b>AI briefing</b>: themes, concerns, investor questions and suggested IR actions. Every numbered chip links to the source post.<br><br><img src="docs/screenshots/briefing.png" alt="AI briefing"></td>
+<td width="40%" valign="top"><b>Ask</b>: free-text Q&amp;A over the collected posts, streamed, with inline citations.<br><br><img src="docs/screenshots/ask.png" alt="Ask AI answer with citations"></td>
+</tr>
+</table>
 
 ---
 
@@ -67,6 +76,10 @@ pnpm dev
 ---
 
 ## Architecture
+
+![Retail Pulse architecture](docs/architecture.png)
+
+<sub>Editable source: [`docs/architecture.excalidraw`](docs/architecture.excalidraw) (open at excalidraw.com).</sub>
 
 ```
                  ┌────────────────────── apps/worker (scheduled job) ──────────────────────┐
@@ -139,7 +152,7 @@ Guardrails used in every prompt:
 | Engagement used raw | Normalise per platform; detect bots, spam and coordinated posting |
 | No alerts | Spike detection (volume or sentiment z-score) → email/Slack alert with a briefing |
 | Unofficial price feed, read live | Licensed market data; store daily closes alongside posts to correlate price moves with sentiment over longer periods |
-| 3 open sources | X/Twitter (paid API), StockTwits (partner API), YouTube comments, Telegram channels |
+| 4 open sources (Reddit blocked from my network) | X/Twitter (paid API), StockTwits (partner API), Reddit verified from a cloud host, Telegram channels |
 
 ### Deployment beyond a laptop
 - **Web**: any Node host (Vercel, Fly, Render) with `DATABASE_URL` pointing at Turso/libsql.
